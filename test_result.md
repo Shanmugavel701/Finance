@@ -101,3 +101,258 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Build LenderTrack - A production-ready personal finance and loan ledger mobile application for tracking money lent and borrowed"
+
+backend:
+  - task: "Create Individual API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented POST /api/individuals - Create new individual profile with name, phone, notes. Automatically calculates balances."
+  
+  - task: "Get All Individuals API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/individuals - Returns all individuals with their credit/debit balances"
+  
+  - task: "Get Individual by ID API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/individuals/{id} - Returns specific individual with balance details"
+  
+  - task: "Create Loan API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented POST /api/loans - Create loan (LENT/BORROWED) with interest calculation (NONE/FIXED/RATE), repayment schedule, installments. Automatically updates individual balances."
+  
+  - task: "Get All Loans API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/loans?loan_type=LENT&status=ACTIVE - Returns loans with optional filters"
+  
+  - task: "Get Individual Loans API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/individuals/{id}/loans - Returns all loans for specific individual"
+  
+  - task: "Get Loan by ID API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/loans/{id} - Returns specific loan details"
+  
+  - task: "Create Repayment API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented POST /api/repayments - Record loan repayment, updates outstanding balance, changes status (ACTIVE -> PARTIALLY_PAID -> PAID), recalculates individual balances"
+  
+  - task: "Get Loan Repayments API"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/loans/{id}/repayments - Returns all repayment records for a loan"
+  
+  - task: "Dashboard Stats API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Implemented GET /api/dashboard/stats - Returns total_receivable, total_payable, net_position, active_loans_count, total_individuals. Tested via curl - working correctly."
+
+frontend:
+  - task: "Dashboard Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented dashboard with financial overview cards (receivable, payable, net position), summary stats, quick action buttons"
+  
+  - task: "Lent Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/lent.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented lent loans list with status badges, outstanding balances, pull-to-refresh"
+  
+  - task: "Borrowed Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/borrowed.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented borrowed loans list with status badges, outstanding balances, pull-to-refresh"
+  
+  - task: "Individuals List Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/individuals.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented individuals list showing credit/debit/net balance for each person with add button"
+  
+  - task: "Add Individual Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/add-individual.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented modal form to add new individual with name, phone, notes. Keyboard-aware scrolling."
+  
+  - task: "Add Loan Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/add-loan.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented 5-step guided loan creation flow: 1) Select person & loan type, 2) Principal amount, 3) Interest (NONE/FIXED/RATE), 4) Repayment schedule & installments, 5) Review & confirm. Keyboard-aware, validates inputs."
+  
+  - task: "State Management"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/store/useStore.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented Zustand store for state management with API integration for individuals, loans, repayments, dashboard stats"
+  
+  - task: "API Integration"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/utils/api.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Configured axios with backend URL from environment variables"
+  
+  - task: "Tab Navigation"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/_layout.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented tab navigation with 4 tabs: Dashboard, Lent, Borrowed, People"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Dashboard Stats API"
+    - "Create Individual API"
+    - "Create Loan API"
+    - "Create Repayment API"
+    - "Dashboard Screen"
+    - "Add Individual Screen"
+    - "Add Loan Screen"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Phase 1 & 2 implementation complete. Created comprehensive backend with 10 API endpoints covering individuals, loans (lent/borrowed), repayments, and dashboard stats. Frontend has tab navigation with 4 main screens (Dashboard, Lent, Borrowed, People) and modal forms for adding individuals and loans. Loan creation is a 5-step guided flow supporting interest calculation (none/fixed/rate), repayment schedules, and installments. Please test all backend APIs first with comprehensive scenarios including edge cases, then stop before frontend testing to get user approval."
