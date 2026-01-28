@@ -107,111 +107,138 @@ user_problem_statement: "Build LenderTrack - A production-ready personal finance
 backend:
   - task: "Create Individual API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/individuals - Create new individual profile with name, phone, notes. Automatically calculates balances."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Successfully creates individuals with correct initial balances (0.0). Created Rajesh Kumar and Priya Sharma with proper field validation."
   
   - task: "Get All Individuals API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/individuals - Returns all individuals with their credit/debit balances"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Returns list of all individuals with correct balance calculations. Verified sorting and field completeness."
   
   - task: "Get Individual by ID API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/individuals/{id} - Returns specific individual with balance details"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Successfully retrieves individual by valid ID. Minor: Invalid ObjectId format causes 520 error instead of 404 (doesn't affect core functionality)."
   
   - task: "Create Loan API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/loans - Create loan (LENT/BORROWED) with interest calculation (NONE/FIXED/RATE), repayment schedule, installments. Automatically updates individual balances."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All loan types working correctly. NONE interest: ₹10000→₹10000, FIXED interest: ₹10000+₹1500→₹11500, RATE interest: 12% p.a. for 365 days→₹11200. Individual balances update automatically."
   
   - task: "Get All Loans API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/loans?loan_type=LENT&status=ACTIVE - Returns loans with optional filters"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Returns all loans correctly. Filters working: loan_type=LENT returns only LENT loans, status=ACTIVE returns only ACTIVE loans. Proper sorting by start_date."
   
   - task: "Get Individual Loans API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/individuals/{id}/loans - Returns all loans for specific individual"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Returns loans for specific individual correctly. Verified Rajesh has 3 loans, all belonging to correct individual_id."
   
   - task: "Get Loan by ID API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/loans/{id} - Returns specific loan details"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Successfully retrieves loan by valid ID with individual name populated. Minor: Invalid ObjectId format causes 520 error instead of 404."
   
   - task: "Create Repayment API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/repayments - Record loan repayment, updates outstanding balance, changes status (ACTIVE -> PARTIALLY_PAID -> PAID), recalculates individual balances"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Repayment flow working perfectly. Partial payment ₹4000/₹10000→PARTIALLY_PAID with ₹6000 balance. Full payment ₹6000→PAID with ₹0 balance. Individual balances recalculated correctly. Overpayment prevention working."
   
   - task: "Get Loan Repayments API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/loans/{id}/repayments - Returns all repayment records for a loan"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Returns all repayments for a loan correctly. Verified 2 repayments totaling ₹10000 for fully paid loan."
   
   - task: "Dashboard Stats API"
     implemented: true
